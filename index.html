@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz cumpleaños, Yanina</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: black;
+        color: gold;
+        font-family: 'Georgia', serif;
+        text-align: center;
+        overflow-x: hidden;
+    }
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: -1;
+    }
+    h1 {
+        font-size: 2.5em;
+        margin-top: 50px;
+        color: #FFD700;
+    }
+    .poema {
+        max-width: 700px;
+        margin: 40px auto;
+        font-size: 1.2em;
+        line-height: 1.8;
+        white-space: pre-line;
+        text-align: center;
+    }
+    .gallery img {
+        width: 90%;
+        max-width: 500px;
+        border-radius: 10px;
+        margin: 20px 0;
+        box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+        transition: transform 0.5s;
+    }
+    .gallery img:hover {
+        transform: scale(1.05);
+    }
+    .boton {
+        display: inline-block;
+        padding: 15px 30px;
+        background-color: crimson;
+        color: white;
+        font-size: 1.2em;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: background 0.3s;
+    }
+    .boton:hover {
+        background-color: darkred;
+    }
+    @keyframes typing {
+        from { width: 0 }
+        to { width: 100% }
+    }
+    .typing {
+        overflow: hidden;
+        border-right: .15em solid gold;
+        white-space: nowrap;
+        margin: 0 auto;
+        animation: typing 10s steps(40, end);
+    }
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<h1>Feliz cumpleaños, Yanina</h1>
+
+<div class="poema typing">
+Yanina,  
+en el silencio de la noche,  
+tu nombre suena como un secreto que se comparte solo con el alma.  
+Cada día que pasa,  
+me descubro buscándote en la luz,  
+en el aroma del vino,  
+y en cada instante que deseo guardar para siempre.  
+
+Eres vino que arde en mi garganta,  
+fuego que no pide permiso,  
+y caricia que sabe a eternidad.  
+Hoy no solo celebro tu cumpleaños…  
+celebro que existas,  
+y que el mundo sea más hermoso porque tú estás en él.
+</div>
+
+<div class="gallery">
+    <img src="https://i.imgur.com/0fFfB9W.jpg" alt="Rosas rojas">
+    <img src="https://i.imgur.com/YM5fJ2k.jpg" alt="Copa de vino">
+    <img src="https://i.imgur.com/pIl4t5b.jpg" alt="Paisaje nocturno">
+</div>
+
+<div class="boton" onclick="mostrarSorpresa()">Ver mensaje final</div>
+
+<div id="sorpresa" style="display:none; margin-top:20px; font-size:1.3em; color:white;">
+Feliz cumpleaños, Yanina…  
+que este sea solo uno de los momentos hermosos que nos quedan por vivir. ❤️
+</div>
+
+<!-- Música de fondo -->
+<iframe width="0" height="0" src="https://www.youtube.com/embed/YdZ3FXHdKuU?autoplay=1&loop=1" frameborder="0" allow="autoplay"></iframe>
+
+<script>
+// Mostrar sorpresa
+function mostrarSorpresa() {
+    document.getElementById("sorpresa").style.display = "block";
+}
+
+// Partículas doradas
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+
+let particlesArray;
+const numberOfParticles = 100;
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+window.addEventListener("resize", function(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    init();
+});
+
+class Particle {
+    constructor(x, y, size, speedX, speedY) {
+        this.x = x;
+        this.y = y;
+        this.size = size;
+        this.speedX = speedX;
+        this.speedY = speedY;
+    }
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if(this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+    }
+    draw(){
+        ctx.fillStyle = "gold";
+        ctx.shadowBlur = 20;
+        ctx.shadowColor = "gold";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.fill();
+    }
+}
+
+function init(){
+    particlesArray = [];
+    for(let i = 0; i < numberOfParticles; i++){
+        const size = Math.random() * 2 + 1;
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const speedX = (Math.random() - 0.5) * 1;
+        const speedY = (Math.random() - 0.5) * 1;
+        particlesArray.push(new Particle(x, y, size, speedX, speedY));
+    }
+}
+
+function animate(){
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for(let i = 0; i < particlesArray.length; i++){
+        particlesArray[i].update();
+        particlesArray[i].draw();
+    }
+    requestAnimationFrame(animate);
+}
+
+init();
+animate();
+</script>
+
+</body>
+</html>
